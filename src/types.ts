@@ -1,14 +1,35 @@
-export type Suit = 'hearts' | 'diamonds' | 'clubs' | 'spades';
-export type Rank = 'A' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | 'J' | 'Q' | 'K';
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
-export interface Card {
+export type GameMode = 'classic' | 'time';
+export type GameState = 'menu' | 'playing' | 'paused' | 'gameover';
+
+export interface Block {
   id: string;
-  suit: Suit;
-  rank: Rank;
+  value: number;
+  row: number;
+  col: number;
+  isSelected?: boolean;
+  isMatching?: boolean;
 }
 
-export type GameTurn = 'player' | 'ai';
-export type GameWinner = 'player' | 'ai' | 'draw' | null;
+export interface Particle {
+  id: string;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  life: number;
+  color: string;
+}
 
-export const SUITS: Suit[] = ['hearts', 'diamonds', 'clubs', 'spades'];
-export const RANKS: Rank[] = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+// Grid constants
+export const GRID_COLS = 7;
+export const GRID_ROWS = 12;
+export const BLOCK_VALUES = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+// Timing constants
+export const CLASSIC_TIME_PER_MOVE = 60;
+export const TIME_MODE_SECONDS = 10;
